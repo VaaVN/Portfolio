@@ -94,6 +94,10 @@
   }
   window.fitTitle = fitTitle;
 
+  if (/\.translate\.goog$/.test(location.host)) {
+    document.documentElement.classList.add("is-translated");
+  }
+
   var fitTitles = document.querySelectorAll(".hero-title, .teaser-title");
   function fitAll() {
     fitTitles.forEach(fitTitle);
@@ -102,6 +106,18 @@
     fitAll();
     window.addEventListener("resize", fitAll);
     if (document.fonts) document.fonts.ready.then(fitAll);
+    var refitTimer = null;
+    var observer = new MutationObserver(function () {
+      clearTimeout(refitTimer);
+      refitTimer = setTimeout(fitAll, 150);
+    });
+    fitTitles.forEach(function (el) {
+      observer.observe(el, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    });
   }
 
   document.querySelectorAll(".project-gallery").forEach(function (gallery) {
@@ -116,6 +132,23 @@
         main.alt = thumb.alt;
         thumb.alt = alt;
       });
+    });
+  });
+
+  document.querySelectorAll("[data-translate]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var query =
+        (location.search ? "&" : "?") + "_x_tr_sl=ru&_x_tr_tl=en&_x_tr_hl=en";
+      window.open(
+        "https://" +
+          location.host.replace(/\./g, "-") +
+          ".translate.goog" +
+          location.pathname +
+          location.search +
+          query,
+        "_blank",
+        "noopener",
+      );
     });
   });
 })();

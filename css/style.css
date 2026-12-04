@@ -859,6 +859,17 @@ body.no-scroll {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+.lang-toggle {
+  padding: 10px 16px;
+}
+
+.is-translated body {
+  padding-top: 0;
+}
+
+.is-translated .site-header {
+  position: sticky;
+}
 
 @media (max-width: 1024px) {
   .hero-inner {
