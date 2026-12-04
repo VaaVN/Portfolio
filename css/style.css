@@ -861,6 +861,7 @@ body.no-scroll {
 }
 .lang-toggle {
   padding: 10px 16px;
+  background: var(--black);
 }
 
 .is-translated body {
